@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Yalla Pod Coaching — Ouvre Ton Studio · France 2027</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap');
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #0A0A0E; --bg2: #111118; --bg3: #16161E; --bg4: #0D0D14;
+    --border: #1E1E2A; --text: #E8E8F0; --muted: #555570;
+    --blue: #00B4FF; --gold: #C9A84C; --red: #FF3D3D; --green: #00E5A0; --purple: #9B6FE0;
+  }
+  body { background: var(--bg); color: var(--text); font-family: 'Montserrat', sans-serif; line-height: 1.65; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { max-width: 920px; margin: 0 auto; padding: 60px 52px; }
+
+  /* ═══════════════════════════════ COVER */
+  .cover { padding: 70px 0 80px; border-bottom: 1px solid var(--border); margin-bottom: 60px; position: relative; }
+  .cover-bar { position: absolute; top: 0; left: -52px; width: 4px; height: 100%; background: linear-gradient(180deg, var(--gold), var(--blue), var(--purple)); }
+  .kicker { font-size: 11px; font-weight: 800; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 22px; }
+  .cover h1 { font-size: 56px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.0; text-transform: uppercase; margin-bottom: 10px; }
+  .cover h1 .sub { font-size: 32px; color: var(--gold); display: block; margin-top: 6px; }
+  .cover-tagline { font-size: 18px; font-weight: 600; color: var(--muted); margin: 24px 0 32px; line-height: 1.6; max-width: 680px; }
+  .cover-tagline strong { color: var(--text); }
+  .cover-pills { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 40px; }
+  .pill { padding: 6px 16px; border-radius: 20px; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+  .pill.g { background: rgba(201,168,76,0.1); border: 1px solid rgba(201,168,76,0.3); color: var(--gold); }
+  .pill.b { background: rgba(0,180,255,0.08); border: 1px solid rgba(0,180,255,0.25); color: var(--blue); }
+  .pill.p { background: rgba(155,111,224,0.08); border: 1px solid rgba(155,111,224,0.25); color: var(--purple); }
+  .pill.gr { background: rgba(0,229,160,0.08); border: 1px solid rgba(0,229,160,0.25); color: var(--green); }
+  .authority-strip { background: var(--bg2); border: 1px solid var(--border); border-left: 4px solid var(--gold); border-radius: 10px; padding: 20px 28px; }
+  .auth-label { font-size: 10px; font-weight: 800; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
+  .auth-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
+  .auth-stat { text-align: center; padding: 10px 8px; border-right: 1px solid var(--border); }
+  .auth-stat:last-child { border-right: none; }
+  .auth-num { font-size: 28px; font-weight: 900; color: var(--gold); line-height: 1; display: block; }
+  .auth-desc { font-size: 10px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 5px; line-height: 1.4; }
+
+  /* ═══════════════════════════════ SECTION HEADERS */
+  .section { margin-bottom: 60px; }
+  .sec-eyebrow { font-size: 10px; font-weight: 800; letter-spacing: 0.28em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; display: flex; align-items: center; gap: 12px; }
+  .sec-eyebrow::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+  .sec-eyebrow.gold { color: var(--gold); }
+  .sec-eyebrow.gold::after { background: rgba(201,168,76,0.2); }
+  .sec-eyebrow.blue { color: var(--blue); }
+  .sec-eyebrow.blue::after { background: rgba(0,180,255,0.15); }
+  .sec-eyebrow.purple { color: var(--purple); }
+  .sec-eyebrow.purple::after { background: rgba(155,111,224,0.15); }
+  .sec-eyebrow.green { color: var(--green); }
+  .sec-eyebrow.green::after { background: rgba(0,229,160,0.15); }
+  .sec-title { font-size: 32px; font-weight: 900; text-transform: uppercase; letter-spacing: -0.02em; line-height: 1.1; margin-bottom: 20px; }
+  .sec-lead { font-size: 15px; color: var(--muted); line-height: 1.8; max-width: 740px; margin-bottom: 32px; }
+  .sec-lead strong { color: var(--text); }
+
+  /* ═══════════════════════════════ OPPORTUNITY GRID */
+  .opp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 32px; }
+  .opp-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 10px; padding: 22px 24px; }
+  .opp-icon { font-size: 22px; margin-bottom: 10px; }
+  .opp-title { font-size: 14px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text); margin-bottom: 8px; }
+  .opp-text { font-size: 13px; color: var(--muted); line-height: 1.7; }
+  .opp-text strong { color: var(--text); }
+  .insight-box { background: var(--bg3); border: 1px solid var(--border); border-left: 3px solid var(--gold); border-radius: 8px; padding: 20px 24px; }
+  .insight-label { font-size: 10px; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
+  .insight-text { font-size: 15px; font-weight: 700; color: var(--text); line-height: 1.6; }
+  .insight-text em { color: var(--gold); font-style: normal; }
+
+  /* ═══════════════════════════════ LEGITIMACY */
+  .legit-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-bottom: 28px; }
+  .legit-card { background: var(--bg2); border: 1px solid var(--border); border-top: 3px solid var(--gold); border-radius: 10px; padding: 24px 20px; }
+  .legit-num { font-size: 42px; font-weight: 900; color: var(--gold); line-height: 1; margin-bottom: 8px; }
+  .legit-title { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text); margin-bottom: 8px; }
+  .legit-text { font-size: 12px; color: var(--muted); line-height: 1.65; }
+  .legit-text strong { color: var(--text); }
+  .quote-block { background: var(--bg3); border: 1px solid var(--border); border-left: 4px solid var(--blue); border-radius: 10px; padding: 28px 32px; margin-top: 20px; }
+  .quote-text { font-size: 20px; font-weight: 700; line-height: 1.55; color: var(--text); font-style: italic; margin-bottom: 14px; }
+  .quote-text em { color: var(--blue); font-style: normal; }
+  .quote-attr { font-size: 11px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+
+  /* ═══════════════════════════════ MODEL */
+  .model-steps { display: flex; flex-direction: column; gap: 0; }
+  .model-step { display: flex; gap: 24px; padding: 24px 0; border-bottom: 1px solid var(--border); }
+  .model-step:last-child { border-bottom: none; }
+  .step-num { flex-shrink: 0; width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 900; border: 2px solid; }
+  .step-num.g { border-color: var(--gold); color: var(--gold); background: rgba(201,168,76,0.08); }
+  .step-num.b { border-color: var(--blue); color: var(--blue); background: rgba(0,180,255,0.08); }
+  .step-num.p { border-color: var(--purple); color: var(--purple); background: rgba(155,111,224,0.08); }
+  .step-num.gr { border-color: var(--green); color: var(--green); background: rgba(0,229,160,0.08); }
+  .step-body { flex: 1; }
+  .step-label { font-size: 10px; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); margin-bottom: 5px; }
+  .step-title { font-size: 18px; font-weight: 900; text-transform: uppercase; letter-spacing: -0.01em; margin-bottom: 8px; }
+  .step-text { font-size: 13px; color: var(--muted); line-height: 1.7; }
+  .step-text strong { color: var(--text); }
+
+  /* ═══════════════════════════════ PITCH DE VENTE */
+  .pitch-block { background: var(--bg2); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin-bottom: 20px; }
+  .pitch-header { padding: 18px 28px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+  .pitch-name { font-size: 11px; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; }
+  .pitch-name.g { color: var(--gold); }
+  .pitch-name.b { color: var(--blue); }
+  .pitch-name.p { color: var(--purple); }
+  .pitch-tag { font-size: 10px; font-weight: 700; padding: 3px 10px; border-radius: 10px; letter-spacing: 0.06em; text-transform: uppercase; }
+  .pitch-tag.g { background: rgba(201,168,76,0.1); border: 1px solid rgba(201,168,76,0.2); color: var(--gold); }
+  .pitch-tag.b { background: rgba(0,180,255,0.1); border: 1px solid rgba(0,180,255,0.2); color: var(--blue); }
+  .pitch-tag.p { background: rgba(155,111,224,0.1); border: 1px solid rgba(155,111,224,0.2); color: var(--purple); }
+  .pitch-body { padding: 24px 28px; }
+  .pitch-line { font-size: 17px; font-weight: 700; line-height: 1.65; color: var(--text); padding: 16px 20px; background: var(--bg3); border-radius: 8px; border-left: 3px solid; margin-bottom: 12px; }
+  .pitch-line:last-child { margin-bottom: 0; }
+  .pitch-line.g { border-left-color: var(--gold); }
+  .pitch-line.b { border-left-color: var(--blue); }
+  .pitch-line.p { border-left-color: var(--purple); }
+  .pitch-line span.g { color: var(--gold); }
+  .pitch-line span.b { color: var(--blue); }
+  .pitch-line span.p { color: var(--purple); }
+
+  /* ═══════════════════════════════ VSL */
+  .vsl-scene { display: flex; gap: 20px; padding: 22px 0; border-bottom: 1px solid var(--border); }
+  .vsl-scene:last-child { border-bottom: none; }
+  .vsl-time { flex-shrink: 0; width: 72px; text-align: right; padding-top: 2px; }
+  .vsl-badge { display: inline-block; font-size: 10px; font-weight: 800; letter-spacing: 0.06em; padding: 4px 8px; border-radius: 4px; background: rgba(201,168,76,0.1); color: var(--gold); border: 1px solid rgba(201,168,76,0.2); }
+  .vsl-body { flex: 1; }
+  .vsl-tag { font-size: 10px; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); margin-bottom: 5px; }
+  .vsl-dir { font-size: 12px; color: var(--muted); font-style: italic; margin-bottom: 8px; line-height: 1.5; }
+  .vsl-line { font-size: 16px; font-weight: 700; line-height: 1.6; color: var(--text); padding: 14px 18px; background: var(--bg3); border-radius: 8px; border-left: 3px solid var(--gold); }
+  .vsl-line span { color: var(--gold); }
+  .vsl-line span.b { color: var(--blue); }
+  .vsl-line span.gr { color: var(--green); }
+
+  /* ═══════════════════════════════ ROADMAP */
+  .roadmap { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .phase { background: var(--bg2); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+  .phase-header { padding: 18px 24px; border-bottom: 1px solid var(--border); }
+  .phase-period { font-size: 10px; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 4px; }
+  .phase-1 .phase-period { color: var(--gold); }
+  .phase-2 .phase-period { color: var(--blue); }
+  .phase-3 .phase-period { color: var(--purple); }
+  .phase-4 .phase-period { color: var(--green); }
+  .phase-title { font-size: 16px; font-weight: 900; text-transform: uppercase; letter-spacing: -0.01em; }
+  .phase-body { padding: 20px 24px; }
+  .phase-item { font-size: 12px; color: var(--muted); line-height: 1.65; display: flex; gap: 10px; margin-bottom: 8px; }
+  .phase-item:last-child { margin-bottom: 0; }
+  .phase-item::before { content: '→'; font-weight: 900; flex-shrink: 0; }
+  .phase-1 .phase-item::before { color: var(--gold); }
+  .phase-2 .phase-item::before { color: var(--blue); }
+  .phase-3 .phase-item::before { color: var(--purple); }
+  .phase-4 .phase-item::before { color: var(--green); }
+  .phase-item strong { color: var(--text); }
+  .phase-kpi { margin-top: 14px; padding: 10px 14px; border-radius: 6px; font-size: 12px; font-weight: 700; }
+  .phase-1 .phase-kpi { background: rgba(201,168,76,0.08); color: var(--gold); }
+  .phase-2 .phase-kpi { background: rgba(0,180,255,0.08); color: var(--blue); }
+  .phase-3 .phase-kpi { background: rgba(155,111,224,0.08); color: var(--purple); }
+  .phase-4 .phase-kpi { background: rgba(0,229,160,0.08); color: var(--green); }
+
+  /* ═══════════════════════════════ TARGET 10/MOIS */
+  .target-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-top: 24px; }
+  .target-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 10px; padding: 20px; }
+  .tc-label { font-size: 10px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+  .tc-num { font-size: 36px; font-weight: 900; color: var(--text); line-height: 1; }
+  .tc-unit { font-size: 12px; font-weight: 700; color: var(--muted); margin-top: 4px; }
+  .tc-note { font-size: 12px; color: var(--muted); margin-top: 10px; line-height: 1.6; }
+  .tc-note strong { color: var(--text); }
+
+  /* ═══════════════════════════════ FOOTER */
+  .footer { border-top: 1px solid var(--border); padding-top: 40px; display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px; }
+  .footer-brand { font-size: 20px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.04em; }
+  .footer-brand span { color: var(--gold); }
+  .footer-meta { font-size: 11px; color: var(--muted); text-align: right; line-height: 1.8; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ═══════════════ COVER -->
+  <div class="cover">
+    <div class="cover-bar"></div>
+    <div class="kicker">Yalla Pod · Coaching France · Lancement 2027</div>
+    <h1>Ouvre Ton Studio.<br><span class="sub">Change Ta Ville.</span></h1>
+    <p class="cover-tagline">Le coaching 1-on-1 pour entrepreneurs qui veulent créer <strong>le studio de référence de leur ville</strong> — et aider les commerces locaux à faire leur shift digital avant qu'il soit trop tard.</p>
+    <div class="cover-pills">
+      <span class="pill g">Coaching 1-on-1</span>
+      <span class="pill b">France — Toutes villes</span>
+      <span class="pill p">Objectif : 10 clients/mois</span>
+      <span class="pill gr">100% organique au démarrage</span>
+    </div>
+    <div class="authority-strip">
+      <div class="auth-label">Notre Légitimité — Les Chiffres Dubaï</div>
+      <div class="auth-stats">
+        <div class="auth-stat">
+          <span class="auth-num">80+</span>
+          <span class="auth-desc">Studios concurrents à Dubaï</span>
+        </div>
+        <div class="auth-stat">
+          <span class="auth-num">#1</span>
+          <span class="auth-desc">Studio le mieux noté 5 étoiles</span>
+        </div>
+        <div class="auth-stat">
+          <span class="auth-num">+300</span>
+          <span class="auth-desc">Clients entreprises en studio</span>
+        </div>
+        <div class="auth-stat">
+          <span class="auth-num">1er</span>
+          <span class="auth-desc">Réseau de studios UAE (Yalla Pod)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ 1. L'OPPORTUNITÉ -->
+  <div class="section">
+    <div class="sec-eyebrow gold">Section 1</div>
+    <div class="sec-title">L'Opportunité du Siècle</div>
+    <p class="sec-lead">La France compte des milliers de villes moyennes. <strong>Chacune est un marché vierge.</strong> Les commerces de proximité — coiffeurs, restaurateurs, artisans, professions libérales — ont survécu à l'e-commerce. Maintenant arrive l'IA. Ceux qui créeront une présence vidéo authentique survivront. Ceux qui ne le font pas disparaîtront lentement. <strong>Tu peux être la personne qui les aide à traverser ce cap.</strong></p>
+
+    <div class="opp-grid">
+      <div class="opp-card">
+        <div class="opp-icon">📍</div>
+        <div class="opp-title">Chaque ville = un marché</div>
+        <div class="opp-text">Une ville de 50 000 habitants a des centaines de commerces qui ont besoin de contenu vidéo. <strong>Aucun concurrent local ne propose encore ce service.</strong> Tu arrives premier, tu es le référent.</div>
+      </div>
+      <div class="opp-card">
+        <div class="opp-icon">🤖</div>
+        <div class="opp-title">L'IA crée un besoin humain</div>
+        <div class="opp-text">Plus l'IA produit du contenu générique, <strong>plus les gens cherchent de l'authenticité humaine.</strong> Le coiffeur qui raconte son métier en vidéo, c'est ce que l'IA ne peut pas remplacer — et c'est ce que ses clients veulent voir.</div>
+      </div>
+      <div class="opp-card">
+        <div class="opp-icon">📱</div>
+        <div class="opp-title">Le shift digital est inévitable</div>
+        <div class="opp-text">Ce n'est pas une tendance. C'est une réalité structurelle. <strong>Les entreprises sans présence vidéo en 2027 seront invisibles.</strong> Le studio de podcast local est la solution accessible, humaine et rentable.</div>
+      </div>
+      <div class="opp-card">
+        <div class="opp-icon">🏆</div>
+        <div class="opp-title">Premier arrivé, premier servi</div>
+        <div class="opp-text">Dans 2 ans, chaque ville de France aura son studio. <strong>La question n'est pas si — c'est qui.</strong> Ton coaching permet à tes clients d'être ce "qui" avant que le marché soit saturé.</div>
+      </div>
+    </div>
+
+    <div class="insight-box">
+      <div class="insight-label">La métaphore juste</div>
+      <div class="insight-text">"On ne te vend pas la peur de l'IA. On te donne <em>la planche de surf</em> pour prendre la vague. Ceux qui surfent, ils gagnent. Ceux qui restent sur la plage, ils regardent les autres gagner."</div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ 2. NOTRE LÉGITIMITÉ -->
+  <div class="section">
+    <div class="sec-eyebrow blue">Section 2</div>
+    <div class="sec-title">Pourquoi Nous Et Pas Un Autre</div>
+    <p class="sec-lead">N'importe qui peut se dire "expert en podcast". <strong>Nous avons des preuves.</strong> On a construit Dubai Podcast Studio dans le marché le plus compétitif au monde — une ville de 3 millions d'habitants avec 80+ studios concurrents — et on est devenus le studio le mieux noté. Puis on a scalé avec Yalla Pod en réseau. Ce qu'on t'enseigne, c'est ce qu'on a vécu, testé, optimisé et prouvé.</p>
+
+    <div class="legit-grid">
+      <div class="legit-card">
+        <div class="legit-num">80+</div>
+        <div class="legit-title">Concurrents battus</div>
+        <div class="legit-text">Dubaï est probablement la ville avec le <strong>plus de studios de podcast au monde</strong> — plus que Paris et New York réunis. Dans ce contexte ultra-compétitif, on a maintenu notre position de leader.</div>
+      </div>
+      <div class="legit-card">
+        <div class="legit-num">⭐ #1</div>
+        <div class="legit-title">Mieux noté 5 étoiles</div>
+        <div class="legit-text">Parmi tous les studios de Dubaï, <strong>nous sommes le studio le mieux classé en avis 5 étoiles.</strong> La qualité de service n'est pas un argument — c'est notre réputation prouvée.</div>
+      </div>
+      <div class="legit-card">
+        <div class="legit-num">Réseau</div>
+        <div class="legit-title">Yalla Pod — Scalé</div>
+        <div class="legit-text">On n'a pas créé qu'un studio. On a <strong>créé un réseau.</strong> Yalla Pod est la preuve qu'on sait construire un modèle scalable — exactement ce qu'on t'apprend à faire dans ta ville.</div>
+      </div>
+    </div>
+
+    <div class="quote-block">
+      <div class="quote-text">"Ce que tu obtiens avec notre coaching, ce n'est pas une théorie. C'est <em>l'ADN opérationnel</em> de ce qu'on a construit dans l'un des marchés les plus durs au monde, traduit en un modèle que tu peux déployer dans ta ville française en quelques semaines."</div>
+      <div class="quote-attr">— Yalla Pod · Fondateurs · Dubai Podcast Studio</div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ 3. LE MODÈLE -->
+  <div class="section">
+    <div class="sec-eyebrow purple">Section 3</div>
+    <div class="sec-title">Le Modèle — Comment Ça Marche</div>
+    <p class="sec-lead">Tu n'as pas besoin d'un budget publicitaire pour démarrer. Tu as besoin d'une méthode. <strong>La méthode existe. On l'a testée. Elle fonctionne.</strong> Voici comment un studio devient la référence de sa ville en partant de zéro.</p>
+
+    <div class="model-steps">
+      <div class="model-step">
+        <div class="step-num g">1</div>
+        <div class="step-body">
+          <div class="step-label">Étape 1 — Installation</div>
+          <div class="step-title">Tu Montes Ton Studio</div>
+          <div class="step-text">Notre coaching t'accompagne dans le choix du local, l'équipement, l'acoustique et le workflow. Pas besoin d'un budget pharaonique. <strong>Un studio opérationnel et professionnel peut être monté pour €15 000 à €25 000.</strong> On te guide pour chaque euro dépensé.</div>
+        </div>
+      </div>
+      <div class="model-step">
+        <div class="step-num b">2</div>
+        <div class="step-body">
+          <div class="step-label">Étape 2 — Premiers Clients</div>
+          <div class="step-title">Tu Frappes À La Porte Des Commerces Locaux</div>
+          <div class="step-text">Coiffeur, restaurant, cabinet médical, artisan, agence immobilière — ils ont tous un besoin de vidéo et ne savent pas comment s'y prendre. <strong>Ton studio est la solution clé en main à deux pas de chez eux.</strong> On te donne le script de vente exact, la grille tarifaire et la méthode de prospection organique.</div>
+        </div>
+      </div>
+      <div class="model-step">
+        <div class="step-num p">3</div>
+        <div class="step-body">
+          <div class="step-label">Étape 3 — Réputation Locale</div>
+          <div class="step-title">Tu Deviens LA Référence De Ta Ville</div>
+          <div class="step-text">Les premiers clients satisfaits parlent. Les avis 5 étoiles s'accumulent. <strong>Le bouche-à-oreille local est ta machine commerciale la plus puissante.</strong> Notre coaching t'enseigne exactement comment transformer chaque session en témoignage, en recommandation, en réputation.</div>
+        </div>
+      </div>
+      <div class="model-step">
+        <div class="step-num gr">4</div>
+        <div class="step-body">
+          <div class="step-label">Étape 4 — Accélération</div>
+          <div class="step-title">Tu Scales Avec La Pub</div>
+          <div class="step-text">Une fois l'organique en place et le studio rentable, tu actives Meta Ads et Google Ads. <strong>La régie publicitaire amplifie quelque chose qui marche déjà</strong> — elle ne crée pas la demande, elle l'accélère. On te forme sur les campagnes et on optimise avec toi.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ 4. LE PITCH DE VENTE DU FRANCHISÉ -->
+  <div class="section">
+    <div class="sec-eyebrow gold">Section 4</div>
+    <div class="sec-title">Ton Argument De Vente — Prêt À L'Emploi</div>
+    <p class="sec-lead">Une fois formé, tu n'as pas besoin de réinventer ta proposition commerciale. <strong>Elle est déjà là.</strong> Voici comment tu parles à tes prospects — les commerces de ta ville — selon leur profil.</p>
+
+    <div class="pitch-block">
+      <div class="pitch-header">
+        <span class="pitch-name g">La Coiffeuse — 10 ans de fidèles</span>
+        <span class="pitch-tag g">Exemple type</span>
+      </div>
+      <div class="pitch-body">
+        <div class="pitch-line g">"Tu as 10 ans de clients fidèles. Ils t'adorent. Mais leurs enfants ne te connaissent pas — parce qu'ils ne te voient nulle part en ligne. <span class="g">Une session chez moi et tu as une vidéo qui raconte ton histoire, tes 10 ans d'expérience, et pourquoi tes clientes reviennent.</span> Cette vidéo, elle travaille pour toi 24h/24."</div>
+        <div class="pitch-line g">"Tu n'as pas besoin d'être à l'aise devant une caméra. <span class="g">C'est mon boulot de te mettre à l'aise.</span> On parle, tu racontes ce que tu fais depuis 10 ans. Je filme, je monte, je te livre. En 2 heures, c'est fait."</div>
+      </div>
+    </div>
+
+    <div class="pitch-block">
+      <div class="pitch-header">
+        <span class="pitch-name b">Le Restaurateur — concurrencé par Deliveroo</span>
+        <span class="pitch-tag b">Exemple type</span>
+      </div>
+      <div class="pitch-body">
+        <div class="pitch-line b">"Les plateformes de livraison te prennent 30% sur chaque commande. La vidéo te rend <span class="b">indépendant de ces plateformes.</span> Quand les gens voient ta cuisine, ton équipe, ton histoire — ils viennent chez toi directement. Ta vidéo te coûte une fois. Elle attire des clients pendant des années."</div>
+        <div class="pitch-line b">"Un épisode vidéo de 20 minutes où tu racontes d'où viennent tes produits, comment tu cuisines — <span class="b">ça crée un lien que Deliveroo ne peut jamais créer.</span> Et c'est ce lien qui remplit tes tables le vendredi soir."</div>
+      </div>
+    </div>
+
+    <div class="pitch-block">
+      <div class="pitch-header">
+        <span class="pitch-name p">L'Artisan — invisible en ligne</span>
+        <span class="pitch-tag p">Exemple type</span>
+      </div>
+      <div class="pitch-body">
+        <div class="pitch-line p">"Tu fais un travail exceptionnel. <span class="p">Mais personne ne le sait</span> sauf tes clients actuels. Une vidéo de toi en train de travailler — montrer ton savoir-faire, ta précision, ta passion — c'est la publicité la plus puissante qui existe. Et elle coûte moins cher qu'une semaine de pub dans le journal local."</div>
+        <div class="pitch-line p">"Dans 5 ans, les artisans qui auront une présence vidéo auront une <span class="p">liste d'attente de 6 mois.</span> Ceux qui ne l'ont pas fermeront. Je t'aide à être dans la première catégorie."</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ 5. TRAME VSL -->
+  <div class="section">
+    <div class="sec-eyebrow blue">Section 5</div>
+    <div class="sec-title">Trame VSL — Vidéo De Vente Du Coaching</div>
+    <p class="sec-lead">Une Video Sales Letter de <strong>8 à 12 minutes</strong> pour convertir les prospects en clients coaching. Structure testée sur les marchés à haute intention d'achat. Chaque segment a un objectif précis.</p>
+
+    <div class="model-steps">
+
+      <div class="vsl-scene">
+        <div class="vsl-time"><span class="vsl-badge">0:00–0:45</span></div>
+        <div class="vsl-body">
+          <div class="vsl-tag">Hook — La question qui arrête tout</div>
+          <div class="vsl-dir">Caméra face. Calme. Pas de logo, pas d'intro. La question avant tout.</div>
+          <div class="vsl-line">"Et si dans 6 mois, tu étais <span>LA référence vidéo de ta ville</span> — avec un studio qui tourne, des clients qui reviennent, et une liste d'attente ? Ce que tu vas voir dans les prochaines minutes, c'est exactement comment ça devient possible. Reste jusqu'au bout — les 3 dernières minutes sont les plus importantes."</div>
+        </div>
+      </div>
+
+      <div class="vsl-scene">
+        <div class="vsl-time"><span class="vsl-badge">0:45–2:30</span></div>
+        <div class="vsl-body">
+          <div class="vsl-tag">Le Problème — Ce qui se passe vraiment</div>
+          <div class="vsl-dir">Empathie totale. Nommer la réalité sans catastrophisme.</div>
+          <div class="vsl-line">"Les commerces de ta ville ont survécu à Amazon. Ils ont survécu aux centres commerciaux. Maintenant ils font face à quelque chose de nouveau : <span>l'IA qui produit du contenu à l'infini</span>, et des consommateurs qui cherchent, plus que jamais, de la vraie connexion humaine. Le coiffeur, le resto, l'artisan — ils ne savent pas comment raconter leur histoire en vidéo. <span class="b">Mais quelqu'un dans leur ville va le faire pour eux.</span> Ce quelqu'un, ça peut être toi."</div>
+        </div>
+      </div>
+
+      <div class="vsl-scene">
+        <div class="vsl-time"><span class="vsl-badge">2:30–4:30</span></div>
+        <div class="vsl-body">
+          <div class="vsl-tag">Notre Crédibilité — La preuve Dubaï</div>
+          <div class="vsl-dir">Chiffres, spécificité, humilité. Les stats Dubaï en visuel à l'écran.</div>
+          <div class="vsl-line">"On a fait ça à Dubaï. Marché ultra-compétitif — <span>80 studios concurrents dans une ville de 3 millions d'habitants.</span> On est devenus le studio le mieux noté 5 étoiles. On a scalé avec Yalla Pod en réseau de studios. Ce n'est pas de la théorie — c'est ce qu'on a construit, optimisé, et qu'on t'enseigne maintenant. <span class="gr">Dubaï était notre laboratoire. Ta ville est ton marché.</span>"</div>
+        </div>
+      </div>
+
+      <div class="vsl-scene">
+        <div class="vsl-time"><span class="vsl-badge">4:30–7:00</span></div>
+        <div class="vsl-body">
+          <div class="vsl-tag">La Solution — Ce que le coaching t'apporte</div>
+          <div class="vsl-dir">Concret. Chaque point est une transformation visible.</div>
+          <div class="vsl-line">"Notre coaching 1-on-1 te donne : le plan d'installation de ton studio, la méthode de prospection organique pour tes 10 premiers clients, le script de vente exact selon le type de commerce, la grille tarifaire testée sur le marché français, et la feuille de route pour scaler avec la pub quand tu es prêt. <span>En 6 à 8 semaines, ton studio est opérationnel et tes premiers clients sont bookés.</span>"</div>
+        </div>
+      </div>
+
+      <div class="vsl-scene">
+        <div class="vsl-time"><span class="vsl-badge">7:00–9:00</span></div>
+        <div class="vsl-body">
+          <div class="vsl-tag">La Vision — Le marché dans 2 ans</div>
+          <div class="vsl-dir">Élever la conversation. Montrer l'horizon.</div>
+          <div class="vsl-line">"Dans 2 ans, chaque ville de France aura son studio de podcast. <span>La question n'est pas si — c'est qui.</span> Si tu attends de voir les autres le faire, tu te retrouveras à devoir convaincre des clients qui ont déjà un prestataire. Si tu te lances maintenant, tu seras ce prestataire. Tu seras la référence. Et ta ville te sera fidèle — parce que tu étais là en premier, parce que tu as compris avant les autres."</div>
+        </div>
+      </div>
+
+      <div class="vsl-scene">
+        <div class="vsl-time"><span class="vsl-badge">9:00–fin</span></div>
+        <div class="vsl-body">
+          <div class="vsl-tag">L'Offre &amp; CTA — L'appel découverte</div>
+          <div class="vsl-dir">Simple. Un seul appel à l'action. Pas de pression — de la clarté.</div>
+          <div class="vsl-line">"Si tu vois l'opportunité que je te décris — si tu te reconnais dans ce portrait — alors la prochaine étape est simple : <span>un appel de 30 minutes avec nous.</span> Gratuit. Sans engagement. On regarde ensemble si ta ville, ton profil et ton projet sont alignés avec notre coaching. Si c'est oui, on t'explique exactement comment ça se passe. <span class="gr">Le lien est juste en dessous. Reserve ton appel maintenant."</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══════════════ 6. ROADMAP -->
+  <div class="section">
+    <div class="sec-eyebrow green">Section 6</div>
+    <div class="sec-title">Feuille De Route — 10 Clients/Mois</div>
+    <p class="sec-lead">L'objectif est <strong>10 nouveaux clients coaching par mois</strong>. Voici comment on y arrive, phase par phase, avec des objectifs clairs à chaque étape.</p>
+
+    <div class="roadmap">
+      <div class="phase phase-1">
+        <div class="phase-header">
+          <div class="phase-period">Mois 1–2</div>
+          <div class="phase-title">Construction & Preuve</div>
+        </div>
+        <div class="phase-body">
+          <div class="phase-item"><strong>VSL finalisée</strong> et publiée sur landing page</div>
+          <div class="phase-item"><strong>2–3 clients test</strong> au tarif réduit pour construire les premiers témoignages</div>
+          <div class="phase-item"><strong>Contenu organique</strong> Instagram/LinkedIn — les fondateurs racontent l'histoire DPS/Yalla Pod</div>
+          <div class="phase-item"><strong>Communauté WhatsApp</strong> ou Telegram pour leads entrants</div>
+          <div class="phase-kpi">🎯 Objectif : 3 clients coaching signés</div>
+        </div>
+      </div>
+      <div class="phase phase-2">
+        <div class="phase-header">
+          <div class="phase-period">Mois 3–4</div>
+          <div class="phase-title">Activation &amp; Témoignages</div>
+        </div>
+        <div class="phase-body">
+          <div class="phase-item"><strong>Premiers résultats clients</strong> documentés en vidéo — le studio X a ouvert, 10 clients en 3 semaines</div>
+          <div class="phase-item"><strong>Podcasts FR</strong> — apparitions chez des créateurs entrepreneuriat/business</div>
+          <div class="phase-item"><strong>Webinar mensuel</strong> gratuit "Comment ouvrir ton studio en France"</div>
+          <div class="phase-item"><strong>Lancement Meta Ads</strong> modeste — retargeting audience chaude</div>
+          <div class="phase-kpi">🎯 Objectif : 6 clients/mois</div>
+        </div>
+      </div>
+      <div class="phase phase-3">
+        <div class="phase-header">
+          <div class="phase-period">Mois 5–6</div>
+          <div class="phase-title">Autorité &amp; Scale</div>
+        </div>
+        <div class="phase-body">
+          <div class="phase-item"><strong>Case studies détaillées</strong> — avant/après chaque studio ouvert</div>
+          <div class="phase-item"><strong>Presse et médias</strong> — pitcher l'angle "l'entrepreneur qui aide les commerces locaux face à l'IA"</div>
+          <div class="phase-item"><strong>Programme de référencement</strong> — chaque client satisfait amène 1 prospect</div>
+          <div class="phase-item"><strong>Google Ads</strong> sur requêtes "ouvrir studio podcast France"</div>
+          <div class="phase-kpi">🎯 Objectif : 10 clients/mois atteint</div>
+        </div>
+      </div>
+      <div class="phase phase-4">
+        <div class="phase-header">
+          <div class="phase-period">Mois 7+</div>
+          <div class="phase-title">Réseau &amp; Expansion</div>
+        </div>
+        <div class="phase-body">
+          <div class="phase-item"><strong>Communauté de studios</strong> — les clients deviennent ton réseau de référence</div>
+          <div class="phase-item"><strong>Modèle Yalla Pod France</strong> — envisager un réseau de marque</div>
+          <div class="phase-item"><strong>Programme avancé</strong> — coaching niveau 2 pour studios déjà ouverts qui veulent scaler</div>
+          <div class="phase-item"><strong>Événement annuel</strong> — rassemblement des studios France</div>
+          <div class="phase-kpi">🎯 Objectif : réseau 50+ studios actifs en France</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="target-grid">
+      <div class="target-card">
+        <div class="tc-label">Ticket moyen coaching</div>
+        <div class="tc-num">€3–5K</div>
+        <div class="tc-unit">par client</div>
+        <div class="tc-note"><strong>10 clients/mois</strong> = €30 000 à €50 000 de CA mensuel sur le coaching seul</div>
+      </div>
+      <div class="target-card">
+        <div class="tc-label">ROI pour le client</div>
+        <div class="tc-num">3–6</div>
+        <div class="tc-unit">mois pour rentabiliser</div>
+        <div class="tc-note">Un studio qui charge <strong>€300–500/session</strong>, 2–3 sessions/jour = €12 000–30 000/mois</div>
+      </div>
+      <div class="target-card">
+        <div class="tc-label">Avantage premier entrant</div>
+        <div class="tc-num">2 ans</div>
+        <div class="tc-unit">de fenêtre exclusive</div>
+        <div class="tc-note">Dans 2 ans, le marché sera structuré. <strong>Ceux qui s'installent maintenant</strong> auront la réputation, les avis et la clientèle fidèle.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-brand">Yalla <span>Pod</span> · Coaching France</div>
+    <div class="footer-meta">Roadmap 2027 · Confidentiel — Usage interne<br>Dubai Podcast Studio · Yalla Pod Network</div>
+  </div>
+
+</div>
+</body>
+</html>

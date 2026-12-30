@@ -22,6 +22,7 @@ const docs = [
   { html: 'dps_volume_campaign_nov2026.html',      pdf: 'dps_volume_campaign_nov2026.pdf' },
   { html: 'dps_november_reels_2026.html',          pdf: 'dps_november_reels_2026.pdf' },
   { html: 'dps_november_reels_batch2_2026.html',  pdf: 'dps_november_reels_batch2_2026.pdf' },
+  { html: 'yallapod_coaching_france_2027.html',   pdf: 'yallapod_coaching_france_2027.pdf' },
 ];
 
 (async () => {
